@@ -109,6 +109,12 @@
         - atenea.olimpo.test.error.log
         - atenea.olimpo.test.access.log
 
+    - name: crear archivo en privado
+      ansible.builtin.command: touch /var/www/apolo.olimpo.test/privado/index.html
+
+    - name: crear archivo en privado
+      ansible.builtin.command: echo "Contenido privado de Apolo" | sudo tee /var/www/apolo.olimpo.test/privado/index.html
+
     - name: Comprobar configuracion de Apache
       ansible.builtin.command: apache2ctl configtest
       changed_when: false
