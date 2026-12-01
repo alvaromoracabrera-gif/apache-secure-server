@@ -9,6 +9,22 @@
         name: apache2
         state: present
         update_cache: true
+    
+    - name: Crear directorio privado de Apolo
+      ansible.builtin.file:
+        path: /var/www/apolo.olimpo.test/privado
+        state: directory
+        owner: www-data
+        group: www-data
+        mode: "0755"
+    
+    - name: Copiar htaccess de Apolo
+      ansible.builtin.copy:
+        src: files/privado/httaccess
+        dest: /var/www/apolo.olimpo.test/privado/.htaccess
+        owner: root
+        group: www-data
+        mode: "0644"
 
     - name: Configurar resolucion DNS de web3
       ansible.builtin.copy:
